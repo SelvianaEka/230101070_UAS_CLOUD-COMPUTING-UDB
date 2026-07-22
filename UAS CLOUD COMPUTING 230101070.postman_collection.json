@@ -1,0 +1,102 @@
+{
+  "info": {
+    "_postman_id": "b35e8235-29a4-404a-a62d-fa78ad7a7d31",
+    "name": "UAS CLOUD COMPUTING 230101070",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53881769",
+    "_collection_link": "https://go.postman.co/collection/53881769-b35e8235-29a4-404a-a62d-fa78ad7a7d31?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\":\"12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://103.58.100.177:8002/login",
+              "protocol": "http",
+              "host": [
+                "103",
+                "58",
+                "100",
+                "177"
+              ],
+              "port": "8002",
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "telegram integration",
+      "item": [
+        {
+          "name": "mengirim pesan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0qvi}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"pesan\": \"Semangat magang untuk kita\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://103.58.100.177:8002/telegram",
+              "protocol": "http",
+              "host": [
+                "103",
+                "58",
+                "100",
+                "177"
+              ],
+              "port": "8002",
+              "path": [
+                "telegram"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_secret_0qvi",
+      "secret": true
+    }
+  ]
+}
